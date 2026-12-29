@@ -1,0 +1,117 @@
+name: Build SMP_gun Mod (Fabric 1.20.1)
+
+on:
+  push:
+    branches: [ "**" ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Locate Gradle project root
+        id: find_project
+        shell: bash
+        run: |
+          if [ -f "settings.gradle" ] || [ -f "settings.gradle.kts" ]; then
+            PROJECT_DIR="."
+          else
+            FOUND="$(find . -maxdepth 4 \( -name "settings.gradle" -o -name "settings.gradle.kts" \) -not -path "./.git/*" -not -path "./.gradle/*" | sort | head -n 1)"
+            if [ -z "$FOUND" ]; then
+              echo "::error::settings.gradle not found in repository!"
+              exit 1
+            fi
+            PROJECT_DIR="$(dirname "$FOUND")"
+          fi
+          CLEAN_DIR="${PROJECT_DIR#./}"
+          if [ "$CLEAN_DIR" = "." ] || [ -z "$CLEAN_DIR" ]; then
+            PROJECT_DIR="."
+            BUILD_LIBS="build/libs"
+          else
+            PROJECT_DIR="$CLEAN_DIR"
+            BUILD_LIBS="${CLEAN_DIR}/build/libs"
+          fi
+          echo "project_dir=${PROJECT_DIR}" >> "$GITHUB_OUTPUT"
+          echo "build_libs=${BUILD_LIBS}" >> "$GITHUB_OUTPUT"
+
+      - name: Convert custom audio (Gunsmith WAV & Hellsing audio -> Ogg Vorbis)
+        working-directory: ${{ steps.find_project.outputs.project_dir }}
+        shell: bash
+        run: |
+          NEED_FFMPEG=0
+          if [ -d "sung_hoa_mai/sounds" ] || [ -d "sound_src" ]; then
+            NEED_FFMPEG=1
+          fi
+          if [ "$NEED_FFMPEG" = "1" ] && ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          fi
+
+          # SMP Gunsmith sounds
+          if [ -d "sung_hoa_mai/sounds" ]; then
+            mkdir -p src/main/resources/assets/matchlock_mod/sounds
+            for f in sung_hoa_mai/sounds/*.wav; do
+              [ -f "$f" ] || continue
+              base="$(basename "$f" .wav)"
+              ffmpeg -y -loglevel error -i "$f" -ac 1 -c:a libvorbis -q:a 5 "src/main/resources/assets/matchlock_mod/sounds/${base}.ogg"
+            done
+            echo "Gunsmith OGG sounds:"
+            ls -lh src/main/resources/assets/matchlock_mod/sounds/ || true
+          fi
+
+          # Hellsing Guns sounds
+          SRC_DIR="sound_src"
+          OUT_DIR="src/main/resources/assets/hellsing_guns/sounds"
+          if [ -d "$SRC_DIR" ]; then
+            mkdir -p "$OUT_DIR"
+            shopt -s nullglob
+            for f in "$SRC_DIR"/*.wav "$SRC_DIR"/*.mp3 "$SRC_DIR"/*.flac "$SRC_DIR"/*.aac "$SRC_DIR"/*.m4a; do
+              base="$(basename "$f")"
+              name="${base%.*}"
+              target="${OUT_DIR}/${name}.ogg"
+              if [ -f "$target" ]; then
+                echo "Keeping existing custom OGG: $target"
+                continue
+              fi
+              if [ "$name" = "inspect_alucard" ]; then
+                echo "Encoding & normalizing monologue $f -> $target"
+                ffmpeg -y -i "$f" -t 8.98 -af "afade=t=in:st=0:d=0.02,afade=t=out:st=8.55:d=0.43,loudnorm=I=-16:TP=-1.5:LRA=11" -ac 1 -ar 44100 -c:a libvorbis -q:a 5 "$target" -loglevel error
+              else
+                echo "Encoding $f -> $target"
+                ffmpeg -y -i "$f" -ac 1 -ar 44100 -c:a libvorbis -q:a 5 "$target" -loglevel error
+              fi
+            done
+            echo "Hellsing OGG sounds:"
+            ls -lh "$OUT_DIR" || true
+          fi
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Set up Gradle 8.6
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.6'
+
+      - name: Build mod JAR
+        working-directory: ${{ steps.find_project.outputs.project_dir }}
+        run: gradle build --no-daemon
+
+      - name: Upload mod JAR artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SMP_gun-fabric-1.20.1
+          if-no-files-found: error
+          path: |
+            ${{ steps.find_project.outputs.build_libs }}/*.jar
+            !${{ steps.find_project.outputs.build_libs }}/*-sources.jar
