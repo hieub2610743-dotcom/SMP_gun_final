@@ -1,0 +1,62 @@
+{
+  "sung_hoa_mai_fire_boom": {
+    "subtitle": "subtitles.matchlock_mod.fire_boom",
+    "sounds": [
+      "matchlock_mod:sung_hoa_mai_fire_boom"
+    ]
+  },
+  "sung_hoa_mai_pan_ignite": {
+    "subtitle": "subtitles.matchlock_mod.pan_ignite",
+    "sounds": [
+      "matchlock_mod:sung_hoa_mai_pan_ignite"
+    ]
+  },
+  "sung_hoa_mai_pan_open": {
+    "subtitle": "subtitles.matchlock_mod.pan_open",
+    "sounds": [
+      "matchlock_mod:sung_hoa_mai_pan_open"
+    ]
+  },
+  "sung_hoa_mai_pan_close": {
+    "subtitle": "subtitles.matchlock_mod.pan_close",
+    "sounds": [
+      "matchlock_mod:sung_hoa_mai_pan_close"
+    ]
+  },
+  "sung_hoa_mai_reload_prime": {
+    "subtitle": "subtitles.matchlock_mod.reload_prime",
+    "sounds": [
+      "matchlock_mod:sung_hoa_mai_reload_prime"
+    ]
+  },
+  "sung_hoa_mai_reload_pour": {
+    "subtitle": "subtitles.matchlock_mod.reload_pour",
+    "sounds": [
+      "matchlock_mod:sung_hoa_mai_reload_pour"
+    ]
+  },
+  "sung_hoa_mai_ramrod_draw": {
+    "subtitle": "subtitles.matchlock_mod.ramrod_draw",
+    "sounds": [
+      "matchlock_mod:sung_hoa_mai_ramrod_draw"
+    ]
+  },
+  "sung_hoa_mai_ramrod_tamp": {
+    "subtitle": "subtitles.matchlock_mod.ramrod_tamp",
+    "sounds": [
+      "matchlock_mod:sung_hoa_mai_ramrod_tamp"
+    ]
+  },
+  "sung_hoa_mai_ramrod_lock": {
+    "subtitle": "subtitles.matchlock_mod.ramrod_lock",
+    "sounds": [
+      "matchlock_mod:sung_hoa_mai_ramrod_lock"
+    ]
+  },
+  "sung_hoa_mai_misfire_tick": {
+    "subtitle": "subtitles.matchlock_mod.misfire_tick",
+    "sounds": [
+      "matchlock_mod:sung_hoa_mai_misfire_tick"
+    ]
+  }
+}

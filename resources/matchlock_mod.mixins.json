@@ -1,0 +1,22 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.example.matchlock_mod.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "AnvilScreenHandlerMixin",
+    "EnchantmentMixin",
+    "EnchantmentHelperMixin",
+    "LivingEntityMixin"
+  ],
+  "client": [
+    "BipedEntityModelMixin",
+    "GameRendererMixin",
+    "HeldItemRendererMixin",
+    "MinecraftClientMixin",
+    "PlayerEntityRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

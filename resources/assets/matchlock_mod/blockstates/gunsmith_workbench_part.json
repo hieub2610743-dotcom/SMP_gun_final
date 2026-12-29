@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "matchlock_mod:block/gunsmith_workbench"
+    }
+  }
+}

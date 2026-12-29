@@ -1,0 +1,93 @@
+{
+  "casull_shoot": {
+    "subtitle": "subtitles.hellsing_guns.casull_shoot",
+    "sounds": [
+      {
+        "name": "hellsing_guns:casull_shoot",
+        "volume": 1.0
+      }
+    ]
+  },
+  "jackal_shoot": {
+    "subtitle": "subtitles.hellsing_guns.jackal_shoot",
+    "sounds": [
+      {
+        "name": "hellsing_guns:jackal_shoot",
+        "volume": 1.0
+      }
+    ]
+  },
+  "shell_casull": {
+    "subtitle": "subtitles.hellsing_guns.shell_casull",
+    "sounds": [
+      {
+        "name": "hellsing_guns:shell_casull",
+        "volume": 0.75
+      }
+    ]
+  },
+  "shell_jackal": {
+    "subtitle": "subtitles.hellsing_guns.shell_jackal",
+    "sounds": [
+      {
+        "name": "hellsing_guns:shell_jackal",
+        "volume": 0.85
+      }
+    ]
+  },
+  "empty_click": {
+    "subtitle": "subtitles.hellsing_guns.empty_click",
+    "sounds": [
+      {
+        "name": "hellsing_guns:empty_click",
+        "volume": 0.85
+      }
+    ]
+  },
+  "reload_start": {
+    "subtitle": "subtitles.hellsing_guns.reload_start",
+    "sounds": [
+      {
+        "name": "hellsing_guns:reload_start",
+        "volume": 0.9
+      }
+    ]
+  },
+  "reload_cross_lock": {
+    "subtitle": "subtitles.hellsing_guns.reload_cross_lock",
+    "sounds": [
+      {
+        "name": "hellsing_guns:reload_cross_lock",
+        "volume": 1.0
+      }
+    ]
+  },
+  "reload_pulse": {
+    "subtitle": "subtitles.hellsing_guns.reload_pulse",
+    "sounds": [
+      {
+        "name": "hellsing_guns:reload_pulse",
+        "volume": 0.85
+      }
+    ]
+  },
+  "reload_finish": {
+    "subtitle": "subtitles.hellsing_guns.reload_finish",
+    "sounds": [
+      {
+        "name": "hellsing_guns:reload_finish",
+        "volume": 1.0
+      }
+    ]
+  },
+  "inspect_alucard": {
+    "subtitle": "subtitles.hellsing_guns.inspect_alucard",
+    "sounds": [
+      {
+        "name": "hellsing_guns:inspect_alucard",
+        "volume": 1.0,
+        "stream": true
+      }
+    ]
+  }
+}

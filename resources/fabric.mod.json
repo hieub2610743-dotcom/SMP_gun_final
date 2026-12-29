@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "smp_gun",
+  "version": "${version}",
+  "name": "SMP_gun",
+  "description": "Merged SMP Gunsmith and Hellsing Guns (.454 Casull & 13mm Jackal) for Minecraft Fabric 1.20.1 (GeckoLib 4). Custom creative tab, 20-block pistol range, Casull & Jackal crafting recipes removed.",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.example.matchlock_mod.MatchlockMod",
+      "com.hellsing.guns.HellsingGunsMod"
+    ],
+    "client": [
+      "com.example.matchlock_mod.MatchlockModClient",
+      "com.hellsing.guns.HellsingGunsClient"
+    ]
+  },
+  "mixins": [
+    "matchlock_mod.mixins.json",
+    "hellsing_guns.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "minecraft": "~1.20.1",
+    "java": ">=17",
+    "fabric-api": "*",
+    "geckolib": ">=4.4"
+  }
+}
